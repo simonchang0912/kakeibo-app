@@ -204,7 +204,7 @@ export function ExpenseList({
           <p className="text-sm font-medium text-gray-900">
             {selectedMonth === 'all'
               ? 'まだ支出の記録がありません'
-              : `${formatMonthLabel(selectedMonth)}の支出はまだありません`}
+              : 'この月の支出はありません'}
           </p>
           <p className="text-xs text-gray-500 mt-1">
             上の入力欄から支出を登録してください。

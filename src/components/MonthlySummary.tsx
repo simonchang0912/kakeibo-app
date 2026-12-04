@@ -107,17 +107,19 @@ export function MonthlySummary({
       aria-labelledby="summary-heading"
       className="bg-white border border-gray-200 rounded-xl overflow-hidden"
     >
-      {/* Period Selector Bar */}
-      <div className="px-5 py-3.5 sm:px-6 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3 bg-gray-50/60">
-        <h2
-          id="summary-heading"
-          className="text-sm font-semibold text-gray-900 whitespace-nowrap"
-        >
-          集計・予算サマリー
-        </h2>
+      {/* Period Selector Bar (Centered Month Switcher) */}
+      <div className="px-5 py-4 sm:px-6 border-b border-gray-200 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-3 bg-gray-50/60">
+        <div className="hidden sm:flex items-center">
+          <h2
+            id="summary-heading"
+            className="text-sm font-semibold text-gray-900 whitespace-nowrap"
+          >
+            月の切り替え
+          </h2>
+        </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center border border-gray-300 rounded-lg bg-white overflow-hidden">
+        <div className="flex items-center justify-center">
+          <div className="inline-flex items-center border border-gray-300 rounded-lg bg-white shadow-xs overflow-hidden">
             <button
               type="button"
               onClick={() =>
@@ -129,16 +131,16 @@ export function MonthlySummary({
                 )
               }
               aria-label="前の月"
-              className="min-h-[40px] min-w-[40px] px-2 flex items-center justify-center text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors cursor-pointer border-r border-gray-200"
+              className="min-h-[44px] min-w-[44px] px-2.5 flex items-center justify-center text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors cursor-pointer border-r border-gray-200"
             >
-              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
 
             <select
-              aria-label="表示する期間"
+              aria-label="表示する月を選択"
               value={selectedMonth}
               onChange={(e) => onSelectMonth(e.target.value)}
-              className="min-h-[40px] px-3 py-1.5 bg-white text-sm font-medium text-gray-900 focus:outline-none cursor-pointer"
+              className="min-h-[44px] px-4 py-2 bg-white text-base font-bold text-gray-900 text-center focus:outline-none cursor-pointer"
             >
               {availableMonths.map((month) => (
                 <option key={month} value={month}>
@@ -159,19 +161,21 @@ export function MonthlySummary({
                 )
               }
               aria-label="次の月"
-              className="min-h-[40px] min-w-[40px] px-2 flex items-center justify-center text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors cursor-pointer border-l border-gray-200"
+              className="min-h-[44px] min-w-[44px] px-2.5 flex items-center justify-center text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors cursor-pointer border-l border-gray-200"
             >
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
+        </div>
 
+        <div className="flex items-center justify-center sm:justify-end min-h-[36px]">
           {selectedMonth !== currentMonth && (
             <button
               type="button"
               onClick={() => onSelectMonth(currentMonth)}
-              className="min-h-[40px] px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-100 text-xs font-medium text-gray-700 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              className="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-100 text-xs font-medium text-gray-700 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
-              今月へ
+              今月へ戻る
             </button>
           )}
         </div>
@@ -182,11 +186,19 @@ export function MonthlySummary({
         {/* Left: Total Spending & Monthly Budget */}
         <div className="p-5 sm:p-6 flex flex-col justify-between gap-5">
           <div>
-            <p className="text-xs font-medium text-gray-500">
-              {formatMonthLabel(selectedMonth)}の支出合計
-            </p>
-            <div className="mt-1.5 flex items-baseline gap-2.5 flex-wrap">
-              <span className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+            <div className="flex items-center gap-2 text-xs font-medium text-gray-500">
+              <span className="text-sm font-semibold text-gray-700">
+                {selectedMonth === 'all' ? '全期間の合計' : '今月の合計'}
+              </span>
+              {selectedMonth !== 'all' && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{formatMonthLabel(selectedMonth)}</span>
+                </>
+              )}
+            </div>
+            <div className="mt-2 flex items-baseline gap-3 flex-wrap">
+              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
                 {formatYen(periodTotal)}
               </span>
               <span aria-hidden="true" className="text-gray-400">
@@ -373,8 +385,8 @@ export function MonthlySummary({
         {/* Right: Category Breakdown */}
         <div className="p-5 sm:p-6">
           <div className="flex items-baseline justify-between gap-2 mb-3">
-            <h3 className="text-sm font-medium text-gray-800">
-              カテゴリ別の内訳
+            <h3 className="text-sm font-semibold text-gray-800">
+              カテゴリ別の合計
             </h3>
             <span className="text-xs text-gray-500">
               選択で一覧を絞り込み
